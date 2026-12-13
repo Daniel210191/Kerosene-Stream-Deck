@@ -1,0 +1,28 @@
+{
+  "Name": "Kerosene",
+  "Description": "Assign a Kerosene menu action to this key.",
+  "dev.kerosene.controls.trainer": {
+    "Name": "Kerosene menu action",
+    "Tooltip": "Assign a Kerosene menu action to this key."
+  },
+  "Localization": {
+    "action": "Kerosene menu action",
+    "tooltip": "Assign a Kerosene menu action to this key.",
+    "caption": "Key title",
+    "automatic": "Automatic",
+    "chosen": "Assigned to {name}",
+    "unassigned": "No action selected",
+    "search": "Search all menus",
+    "back": "Back one level",
+    "home": "Main menu",
+    "prev": "Previous page",
+    "next": "Next page",
+    "online": "Connected to Kerosene",
+    "offline": "Offline · saved menu catalog",
+    "ambiguous": "This trainer uses this identifier more than once.",
+    "openMenu": "Assign this key to open the menu in game",
+    "noItems": "No entries",
+    "more": "More menus",
+    "results": "Search results"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "Name": "Kerosene",
+  "Description": "Associer une action du menu Kerosene à cette touche.",
+  "dev.kerosene.controls.trainer": {
+    "Name": "Action du menu Kerosene",
+    "Tooltip": "Associer une action du menu Kerosene à cette touche."
+  },
+  "Localization": {
+    "action": "Action du menu Kerosene",
+    "tooltip": "Associer une action du menu Kerosene à cette touche.",
+    "caption": "Titre de la touche",
+    "automatic": "Automatique",
+    "chosen": "Action associée : {name}",
+    "unassigned": "Aucune action sélectionnée",
+    "search": "Rechercher dans tous les menus",
+    "back": "Remonter d’un niveau",
+    "home": "Menu principal",
+    "prev": "Page précédente",
+    "next": "Page suivante",
+    "online": "Connecté à Kerosene",
+    "offline": "Hors ligne · menus enregistrés",
+    "ambiguous": "Cet identifiant est utilisé plusieurs fois dans le trainer.",
+    "openMenu": "Associer cette touche à l’ouverture du menu en jeu",
+    "noItems": "Aucune entrée",
+    "more": "Autres menus",
+    "results": "Résultats de recherche"
+  }
+}

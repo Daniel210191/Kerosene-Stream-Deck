@@ -1,0 +1,4 @@
+Host/bin/
+Host/obj/
+*.sdPlugin/bin/
+*.streamDeckPlugin

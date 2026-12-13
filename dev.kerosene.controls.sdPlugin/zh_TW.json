@@ -1,0 +1,28 @@
+{
+  "Name": "Kerosene",
+  "Description": "將 Kerosene 選單操作指派給此按鍵。",
+  "dev.kerosene.controls.trainer": {
+    "Name": "Kerosene 選單操作",
+    "Tooltip": "將 Kerosene 選單操作指派給此按鍵。"
+  },
+  "Localization": {
+    "action": "Kerosene 選單操作",
+    "tooltip": "將 Kerosene 選單操作指派給此按鍵。",
+    "caption": "按鍵標題",
+    "automatic": "自動",
+    "chosen": "已指派：{name}",
+    "unassigned": "尚未選擇操作",
+    "search": "搜尋所有選單",
+    "back": "返回上一層",
+    "home": "主選單",
+    "prev": "上一頁",
+    "next": "下一頁",
+    "online": "已連線至 Kerosene",
+    "offline": "離線 · 已儲存的選單",
+    "ambiguous": "修改器中有多個項目使用相同識別碼。",
+    "openMenu": "將此鍵設為在遊戲中開啟此選單",
+    "noItems": "沒有項目",
+    "more": "更多選單",
+    "results": "搜尋結果"
+  }
+}

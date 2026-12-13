@@ -1,0 +1,28 @@
+{
+  "Name": "Kerosene",
+  "Description": "Eine Menüaktion von Kerosene auf diese Taste legen.",
+  "dev.kerosene.controls.trainer": {
+    "Name": "Kerosene-Menüaktion",
+    "Tooltip": "Eine Menüaktion von Kerosene auf diese Taste legen."
+  },
+  "Localization": {
+    "action": "Kerosene-Menüaktion",
+    "tooltip": "Eine Menüaktion von Kerosene auf diese Taste legen.",
+    "caption": "Tastentitel",
+    "automatic": "Automatisch",
+    "chosen": "Belegt mit {name}",
+    "unassigned": "Noch keine Funktion gewählt",
+    "search": "Alle Menüs durchsuchen",
+    "back": "Eine Ebene zurück",
+    "home": "Hauptmenü",
+    "prev": "Vorherige Seite",
+    "next": "Nächste Seite",
+    "online": "Mit Kerosene verbunden",
+    "offline": "Offline · gespeicherter Menükatalog",
+    "ambiguous": "Der Trainer verwendet diese Kennung mehrfach.",
+    "openMenu": "Taste belegen, um dieses Menü im Spiel zu öffnen",
+    "noItems": "Keine Einträge",
+    "more": "Weitere Menüs",
+    "results": "Suchergebnisse"
+  }
+}

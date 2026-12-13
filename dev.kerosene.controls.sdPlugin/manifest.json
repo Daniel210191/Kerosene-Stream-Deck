@@ -1,0 +1,40 @@
+{
+  "UUID": "dev.kerosene.controls",
+  "Name": "Kerosene",
+  "Author": "Daniel210191",
+  "Category": "Kerosene",
+  "CategoryIcon": "images/category",
+  "Description": "Assign a Kerosene menu action to this key.",
+  "Icon": "images/plugin",
+  "Version": "0.2.0.0",
+  "SDKVersion": 2,
+  "Software": {
+    "MinimumVersion": "6.6"
+  },
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "CodePath": "bin/KeroseneDeck.exe",
+  "Actions": [
+    {
+      "Name": "Kerosene menu action",
+      "UUID": "dev.kerosene.controls.trainer",
+      "Icon": "images/trainer-action",
+      "Tooltip": "Assign a Kerosene menu action to this key.",
+      "PropertyInspectorPath": "inspector.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/trainer",
+          "TitleAlignment": "bottom",
+          "FontSize": 11
+        }
+      ]
+    }
+  ]
+}

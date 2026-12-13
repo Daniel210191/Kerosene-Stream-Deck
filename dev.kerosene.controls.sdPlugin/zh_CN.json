@@ -1,0 +1,28 @@
+{
+  "Name": "Kerosene",
+  "Description": "将 Kerosene 菜单操作分配给此按键。",
+  "dev.kerosene.controls.trainer": {
+    "Name": "Kerosene 菜单操作",
+    "Tooltip": "将 Kerosene 菜单操作分配给此按键。"
+  },
+  "Localization": {
+    "action": "Kerosene 菜单操作",
+    "tooltip": "将 Kerosene 菜单操作分配给此按键。",
+    "caption": "按键标题",
+    "automatic": "自动",
+    "chosen": "已分配：{name}",
+    "unassigned": "尚未选择操作",
+    "search": "搜索所有菜单",
+    "back": "返回上一级",
+    "home": "主菜单",
+    "prev": "上一页",
+    "next": "下一页",
+    "online": "已连接到 Kerosene",
+    "offline": "离线 · 已保存的菜单",
+    "ambiguous": "修改器中有多项使用同一标识。",
+    "openMenu": "将此键设为在游戏中打开此菜单",
+    "noItems": "无条目",
+    "more": "更多菜单",
+    "results": "搜索结果"
+  }
+}

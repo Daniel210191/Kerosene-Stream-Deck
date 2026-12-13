@@ -1,0 +1,28 @@
+{
+  "Name": "Kerosene",
+  "Description": "이 키에 Kerosene 메뉴 동작을 지정합니다.",
+  "dev.kerosene.controls.trainer": {
+    "Name": "Kerosene 메뉴 동작",
+    "Tooltip": "이 키에 Kerosene 메뉴 동작을 지정합니다."
+  },
+  "Localization": {
+    "action": "Kerosene 메뉴 동작",
+    "tooltip": "이 키에 Kerosene 메뉴 동작을 지정합니다.",
+    "caption": "키 제목",
+    "automatic": "자동",
+    "chosen": "지정한 동작: {name}",
+    "unassigned": "선택한 동작 없음",
+    "search": "모든 메뉴 검색",
+    "back": "한 단계 위로",
+    "home": "메인 메뉴",
+    "prev": "이전 페이지",
+    "next": "다음 페이지",
+    "online": "Kerosene에 연결됨",
+    "offline": "오프라인 · 저장된 메뉴",
+    "ambiguous": "트레이너에서 이 식별자를 중복 사용합니다.",
+    "openMenu": "게임에서 이 메뉴를 여는 키로 지정",
+    "noItems": "항목 없음",
+    "more": "기타 메뉴",
+    "results": "검색 결과"
+  }
+}

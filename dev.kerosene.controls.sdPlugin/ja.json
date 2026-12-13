@@ -1,0 +1,28 @@
+{
+  "Name": "Kerosene",
+  "Description": "Kerosene のメニュー操作をキーに割り当てます。",
+  "dev.kerosene.controls.trainer": {
+    "Name": "Kerosene メニュー操作",
+    "Tooltip": "Kerosene のメニュー操作をキーに割り当てます。"
+  },
+  "Localization": {
+    "action": "Kerosene メニュー操作",
+    "tooltip": "Kerosene のメニュー操作をキーに割り当てます。",
+    "caption": "キーのタイトル",
+    "automatic": "自動",
+    "chosen": "割り当て済み：{name}",
+    "unassigned": "操作が選択されていません",
+    "search": "すべてのメニューを検索",
+    "back": "1 つ上の階層へ",
+    "home": "メインメニュー",
+    "prev": "前のページ",
+    "next": "次のページ",
+    "online": "Kerosene に接続中",
+    "offline": "オフライン · 保存済みのメニュー",
+    "ambiguous": "トレーナー内でこの識別子が重複しています。",
+    "openMenu": "ゲーム内でこのメニューを開くキーを割り当てる",
+    "noItems": "項目がありません",
+    "more": "その他のメニュー",
+    "results": "検索結果"
+  }
+}

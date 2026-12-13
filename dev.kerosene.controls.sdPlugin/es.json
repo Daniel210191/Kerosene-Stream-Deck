@@ -1,0 +1,28 @@
+{
+  "Name": "Kerosene",
+  "Description": "Asignar una acción del menú de Kerosene a esta tecla.",
+  "dev.kerosene.controls.trainer": {
+    "Name": "Acción del menú de Kerosene",
+    "Tooltip": "Asignar una acción del menú de Kerosene a esta tecla."
+  },
+  "Localization": {
+    "action": "Acción del menú de Kerosene",
+    "tooltip": "Asignar una acción del menú de Kerosene a esta tecla.",
+    "caption": "Título de la tecla",
+    "automatic": "Automático",
+    "chosen": "Acción asignada: {name}",
+    "unassigned": "Ninguna acción seleccionada",
+    "search": "Buscar en todos los menús",
+    "back": "Volver al nivel anterior",
+    "home": "Menú principal",
+    "prev": "Página anterior",
+    "next": "Página siguiente",
+    "online": "Conectado a Kerosene",
+    "offline": "Sin conexión · menús guardados",
+    "ambiguous": "El entrenador usa este identificador más de una vez.",
+    "openMenu": "Asignar esta tecla para abrir el menú en el juego",
+    "noItems": "Sin entradas",
+    "more": "Más menús",
+    "results": "Resultados de búsqueda"
+  }
+}
