@@ -9,6 +9,13 @@ def page(key, title):
 
 for raw in Path(sys.argv[1]).read_text(encoding="utf-8").splitlines():
     cells = raw.split("\t")
+    if cells[0] == "DECKPRESET" and len(cells) >= 5:
+        _, key, title, action, *spec = cells
+        row = page(key, title)["rows"][-1]
+        if row["key"] != action:
+            raise ValueError(f"Preset does not follow its row: {action}")
+        row["spec"] = spec
+        continue
     if len(cells) not in (5, 7) or cells[0] != "DECK":
         continue
     _, key, title, action, label, *target = cells

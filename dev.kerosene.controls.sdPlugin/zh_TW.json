@@ -23,6 +23,12 @@
     "openMenu": "將此鍵設為在遊戲中開啟此選單",
     "noItems": "沒有項目",
     "more": "更多選單",
-    "results": "搜尋結果"
+    "results": "搜尋結果",
+    "buttonValue": "按鍵設定值",
+    "trainerDefault": "使用修改器設定",
+    "fixed": "固定值",
+    "on": "開",
+    "off": "關",
+    "unavailable": "無法使用此值"
   }
 }

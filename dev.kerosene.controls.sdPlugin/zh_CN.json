@@ -23,6 +23,12 @@
     "openMenu": "将此键设为在游戏中打开此菜单",
     "noItems": "无条目",
     "more": "更多菜单",
-    "results": "搜索结果"
+    "results": "搜索结果",
+    "buttonValue": "按键设定值",
+    "trainerDefault": "使用修改器设置",
+    "fixed": "固定值",
+    "on": "开",
+    "off": "关",
+    "unavailable": "该值不可用"
   }
 }

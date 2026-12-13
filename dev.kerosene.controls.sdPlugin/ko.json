@@ -23,6 +23,12 @@
     "openMenu": "게임에서 이 메뉴를 여는 키로 지정",
     "noItems": "항목 없음",
     "more": "기타 메뉴",
-    "results": "검색 결과"
+    "results": "검색 결과",
+    "buttonValue": "키에 지정할 값",
+    "trainerDefault": "트레이너 설정 사용",
+    "fixed": "고정값",
+    "on": "켜짐",
+    "off": "꺼짐",
+    "unavailable": "사용할 수 없는 값"
   }
 }

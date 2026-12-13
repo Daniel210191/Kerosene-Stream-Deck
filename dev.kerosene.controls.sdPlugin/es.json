@@ -23,6 +23,12 @@
     "openMenu": "Asignar esta tecla para abrir el menú en el juego",
     "noItems": "Sin entradas",
     "more": "Más menús",
-    "results": "Resultados de búsqueda"
+    "results": "Resultados de búsqueda",
+    "buttonValue": "Valor de la tecla",
+    "trainerDefault": "Usar el ajuste del entrenador",
+    "fixed": "Valor fijo",
+    "on": "Activado",
+    "off": "Desactivado",
+    "unavailable": "Valor no disponible"
   }
 }

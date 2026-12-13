@@ -30,6 +30,21 @@ async def main():
             icon,title=await recv(),await recv()
             assert icon["payload"]["image"].startswith("data:image/png;base64,")
             assert title["payload"]["title"]=="Fahndung"
+            async def spec(page,title,row):
+                await send("sendToPlugin",dict(request="spec",token="row",pageKey=page,pageTitle=title,rowKey=row))
+                reply=(await recv())["payload"]
+                assert reply["token"]=="row" and reply["request"]=="spec"
+                return reply["spec"]
+            cash=await spec("Cash & Bank","Cash & Bank","Add Cash")
+            assert cash[0]=="list" and "$1,000" in cash and "$5,000" in cash
+            assert await spec("ammo","Ammo","Infinite Ammo")==["toggle"]
+            assert await spec("wanted","Wanted Level","Set Wanted Level")==["int","0","6","1"]
+            await send("willAppear",dict(settings=dict(pageKey="ammo",pageTitle="Ammo",rowKey="Infinite Ammo")))
+            import base64
+            icon_data=base64.b64decode((await recv())["payload"]["image"].split(",",1)[1])
+            assert icon_data==(plugin/"images"/"focus-unknown@2x.png").read_bytes()
+            assert (await recv())["event"]=="setTitle"
+            await send("willDisappear",{})
             # No real actions or keyboard input. An empty binding must be rejected before connecting to the trainer.
             await send("keyDown",dict(settings={}))
             assert (await recv())["event"]=="showAlert"
@@ -46,5 +61,5 @@ async def main():
         finally:
             if proc.returncode is None: proc.terminate()
             await proc.wait()
-    print("Passed: registration, offline hierarchy, search, settings, button art and missing binding")
+    print("Passed: registration, offline hierarchy, search, settings, presets, switch art and missing binding")
 asyncio.run(main())

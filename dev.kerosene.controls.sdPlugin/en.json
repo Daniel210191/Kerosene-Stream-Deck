@@ -23,6 +23,12 @@
     "openMenu": "Assign this key to open the menu in game",
     "noItems": "No entries",
     "more": "More menus",
-    "results": "Search results"
+    "results": "Search results",
+    "buttonValue": "Button value",
+    "trainerDefault": "Use trainer setting",
+    "fixed": "Fixed value",
+    "on": "On",
+    "off": "Off",
+    "unavailable": "Value unavailable"
   }
 }

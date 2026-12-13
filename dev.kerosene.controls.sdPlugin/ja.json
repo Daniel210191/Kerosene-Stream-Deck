@@ -23,6 +23,12 @@
     "openMenu": "ゲーム内でこのメニューを開くキーを割り当てる",
     "noItems": "項目がありません",
     "more": "その他のメニュー",
-    "results": "検索結果"
+    "results": "検索結果",
+    "buttonValue": "キーに割り当てる値",
+    "trainerDefault": "トレーナーの設定を使用",
+    "fixed": "固定値",
+    "on": "オン",
+    "off": "オフ",
+    "unavailable": "この値は使用できません"
   }
 }

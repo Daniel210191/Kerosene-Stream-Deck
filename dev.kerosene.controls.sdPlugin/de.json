@@ -23,6 +23,12 @@
     "openMenu": "Taste belegen, um dieses Menü im Spiel zu öffnen",
     "noItems": "Keine Einträge",
     "more": "Weitere Menüs",
-    "results": "Suchergebnisse"
+    "results": "Suchergebnisse",
+    "buttonValue": "Wert für diese Taste",
+    "trainerDefault": "Trainer-Einstellung verwenden",
+    "fixed": "Fester Wert",
+    "on": "An",
+    "off": "Aus",
+    "unavailable": "Wert nicht verfügbar"
   }
 }

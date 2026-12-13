@@ -9,14 +9,16 @@ Assign Kerosene trainer actions to Elgato Stream Deck keys on Windows. Browse th
 3. In the Stream Deck app, drag **Kerosene → Kerosene menu action** onto a key. Choose a trainer action and optionally enter a custom key title.
 4. With a bridge-enabled trainer, keep the game in the foreground and the trainer menu closed when pressing a key.
 
-Offline setup works immediately. In-game actions require Kerosene's Stream Deck bridge.
+Offline setup works immediately. In-game actions require Kerosene's Stream Deck bridge. Per-key values and live switch feedback require the bridge commands `spec`, `preset` and `states`. The bridge is currently in development for upstream Kerosene.
 
 [Download the latest plugin release](https://github.com/Daniel210191/Kerosene-Stream-Deck/releases/latest) · [Kerosene upstream](https://github.com/ACDevkit/Kerosene)
 
 ## Using keys
 
 - Click a submenu to browse it. Use the small arrow beside a submenu to bind a key that opens it in game.
-- A toggle switches its current state. Numeric controls use Kerosene’s normal key-binding behavior, advancing one step and wrapping from maximum to minimum.
+- **Button value** defaults to the trainer setting. For example, an **Add Cash** key can use the amount selected in Kerosene, while a second key can always add $1,000. The second key leaves the trainer’s selected amount in place. Available amounts come from the trainer.
+- For a switch, choose the default to toggle, or choose **On** or **Off** to request that state every time. Visible switch keys show the current trainer value with a green check or a red minus. A grey question mark means the value is unavailable or disconnected.
+- Number and list keys can set a specific value, such as a level, speed or driving style. With the default selected, they use the trainer’s normal key-binding behavior. An action can also accept a model name or coordinates when the trainer exposes that input. Other dialogs open in the game as usual.
 - The plugin remembers page and action identifiers. Reordering the menu preserves assignments. A missing or ambiguous action produces an alert.
 - Each compatible trainer session supplies its menu pages and available rows. Opening a page refreshes its current contents. Some rows depend on game state. The plugin keeps the last catalog under `%LOCALAPPDATA%\Kerosene\StreamDeck\catalog-v1.json` for offline use.
 - The plugin interface follows the Stream Deck language. English, German, French, Spanish, Japanese, Korean, Simplified Chinese and Traditional Chinese are included. Live trainer labels use Kerosene’s language.

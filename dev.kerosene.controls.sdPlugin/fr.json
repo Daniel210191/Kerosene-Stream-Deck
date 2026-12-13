@@ -23,6 +23,12 @@
     "openMenu": "Associer cette touche à l’ouverture du menu en jeu",
     "noItems": "Aucune entrée",
     "more": "Autres menus",
-    "results": "Résultats de recherche"
+    "results": "Résultats de recherche",
+    "buttonValue": "Valeur de la touche",
+    "trainerDefault": "Utiliser le réglage du trainer",
+    "fixed": "Valeur fixe",
+    "on": "Activé",
+    "off": "Désactivé",
+    "unavailable": "Valeur indisponible"
   }
 }

@@ -51,6 +51,24 @@ def render(name,size,palette=False):
 for name in shapes:
     for size,suffix in [(72,""),(144,"@2x")]:
         render(name,size).save(out/(name+suffix+".png"))
+# Two independent cues keep status legible on a small key and with colour-vision differences.
+for name in shapes:
+    for state, bg, accent in [("on",(18,49,39),"#87edb2"),("off",(53,30,34),"#ff9b9b"),("unknown",(39,43,49),"#ccd1d9")]:
+        im=render(name,288)
+        pixels=im.load()
+        for y in range(im.height):
+            for x in range(im.width):
+                red,green,blue,a=pixels[x,y]
+                if (red,green,blue)==(21,31,41):pixels[x,y]=(*bg,a)
+        d=ImageDraw.Draw(im)
+        d.ellipse((211,10,277,76),fill=(*bg,255),outline=accent,width=5)
+        if state=="on": d.line([(224,44),(238,57),(262,28)],fill=accent,width=8,joint="curve")
+        elif state=="off": d.line([(226,43),(262,43)],fill=accent,width=8)
+        else:
+            d.arc((230,22,257,46),177,366,fill=accent,width=6)
+            d.line([(256,38),(243,48),(243,52)],fill=accent,width=6)
+            d.ellipse((240,57,246,63),fill=accent)
+        im.resize((144,144),Image.Resampling.LANCZOS).save(out/(name+"-"+state+"@2x.png"))
 for name,source,size,palette in [("plugin","trainer",256,False),("category","trainer",28,True),("trainer-action","trainer",20,True)]:
     for scale,suffix in [(1,""),(2,"@2x")]:
         render(source,size*scale,palette).save(out/(name+suffix+".png"))
