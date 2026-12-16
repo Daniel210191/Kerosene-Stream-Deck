@@ -7,9 +7,15 @@ Assign Kerosene trainer actions to Elgato Stream Deck keys on Windows. Browse th
 1. Install Stream Deck 6.6 or later and the Microsoft .NET 8 x64 runtime for Windows.
 2. Download **dev.kerosene.controls.streamDeckPlugin** from the release and double-click it to install.
 3. In the Stream Deck app, drag **Kerosene → Kerosene menu action** onto a key. Choose a trainer action and optionally enter a custom key title.
-4. With a bridge-enabled trainer, keep the game in the foreground and the trainer menu closed when pressing a key.
+4. Start the game with a Kerosene build that includes the [Stream Deck bridge](https://github.com/ACDevkit/Kerosene/pull/170). Your keys reconnect automatically when Kerosene starts or reloads.
 
-Offline setup works immediately. In-game actions require Kerosene's Stream Deck bridge. Per-key values and live switch feedback require the bridge commands `spec`, `preset` and `states`. The bridge is currently in development for upstream Kerosene.
+You can set up keys with the game closed using the bundled catalog or the last catalog read from Kerosene. The plugin download contains only the Stream Deck plugin. Running actions and reading live states require the trainer bridge.
+
+### Using a second monitor or the trainer menu
+
+The updated bridge accepts keys while another window has focus and while the trainer menu is open. An ordinary switch leaves the current page and selection in place. A key assigned to a menu link opens that page. Finish any text prompt, key capture or binding selection before pressing an action key. The game must still be processing trainer updates.
+
+Version 0.3.1 refreshes visible switches before scanning the full menu. It asks for a fresh reading after a successful key press. The updated bridge can read up to 16 switches across different pages in one request. Older bridges that support live states still work with per-page reads and may require the game to have focus and its menu to be closed.
 
 [Download the latest plugin release](https://github.com/Daniel210191/Kerosene-Stream-Deck/releases/latest) · [Kerosene upstream](https://github.com/ACDevkit/Kerosene)
 

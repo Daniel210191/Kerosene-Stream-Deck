@@ -8,6 +8,9 @@ sealed record Page(string Key, string Title, Row[] Rows)
     internal string Id => Key + "\t" + Title;
 }
 
+sealed record DeckSession(string Id, bool Batched);
+readonly record struct Binding(string Page, string Title, string Row);
+
 sealed class Trainer
 {
     internal static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
@@ -80,9 +83,13 @@ sealed class Trainer
         }
     }
 
+    sealed class Rejected(string message) : IOException(message);
+    static bool ValidField(string s) => !string.IsNullOrEmpty(s) && Encoding.UTF8.GetByteCount(s) < 800
+        && s.IndexOfAny(['\r', '\n', '\t']) < 0;
+
     async Task<string[][]> Request(params string[] fields)
     {
-        if (fields.Any(s => string.IsNullOrEmpty(s) || s.Length >= 800 || s.IndexOfAny(['\r','\n','\t']) >= 0))
+        if (fields.Any(s => !ValidField(s)))
             throw new InvalidDataException("Ungültige Menükennung.");
         // A backlog of button presses must not execute seconds later when the game returns.
         using var dispatch = new CancellationTokenSource();
@@ -104,7 +111,8 @@ sealed class Trainer
                 if (line == ".") break;
                 lines.Add(line.Split('\t'));
             }
-            if (lines.Count == 0 || lines[0][0] != "OK") throw new IOException(lines.FirstOrDefault()?.LastOrDefault() ?? "Keine Antwort.");
+            if (lines.Count == 0 || lines.Count == 256) throw new InvalidDataException("Incomplete reply.");
+            if (lines[0][0] != "OK") throw new Rejected(lines.FirstOrDefault()?.LastOrDefault() ?? "Keine Antwort.");
             return lines.ToArray();
         } finally { io.Release(); }
     }
@@ -125,7 +133,60 @@ sealed class Trainer
         throw new InvalidDataException("Ungültige Seitennummer.");
     }
 
-    public async Task<string> Hello() => (await Request("hello"))[0][1];
+    public async Task<DeckSession> Hello()
+    {
+        var hello = (await Request("hello"))[0];
+        if (hello.Length < 2 || hello[1].Length == 0) throw new InvalidDataException("Invalid trainer handshake.");
+        return new DeckSession(hello[1], hello.Skip(2).Contains("switches"));
+    }
+
+    // Match the bridge's 4096-byte pipe read and 16-row limit, including
+    // tabs and the trailing newline. Character counts alone miss UTF-8.
+    internal static IEnumerable<Binding[]> Batches(IEnumerable<Binding> source)
+    {
+        const int header = 9; // "switches\n"
+        var batch = new List<Binding>(16);
+        int size = header;
+        foreach (var b in source) {
+            if (!ValidField(b.Page) || !ValidField(b.Title) || !ValidField(b.Row)) continue;
+            int extra = 3 + Encoding.UTF8.GetByteCount(b.Page) + Encoding.UTF8.GetByteCount(b.Title)
+                          + Encoding.UTF8.GetByteCount(b.Row);
+            if (size + extra > 4096 || batch.Count == 16) {
+                yield return batch.ToArray();
+                batch.Clear();
+                size = header;
+            }
+            batch.Add(b);
+            size += extra;
+        }
+        if (batch.Count > 0) yield return batch.ToArray();
+    }
+
+    public async Task<Dictionary<Binding, string>> Switches(DeckSession session, Binding[] batch)
+    {
+        var result = new Dictionary<Binding, string>();
+        if (session.Batched) {
+            var fields = batch.SelectMany(b => new[] { b.Page, b.Title, b.Row });
+            var lines = await Request(["switches", ..fields]);
+            if (lines[0].Length < 2 || lines[0][1] != session.Id)
+                throw new IOException("Trainer changed during refresh.");
+            foreach (var row in lines.Skip(1)) {
+                if (row.Length != 2 || !int.TryParse(row[0], out int i) || (uint)i >= batch.Length ||
+                    row[1] is not ("on" or "off") || !result.TryAdd(batch[i], row[1]))
+                    throw new InvalidDataException("Invalid switch reply.");
+            }
+        } else {
+            // Previous releases support one page per request.
+            foreach (var group in batch.GroupBy(b => (b.Page, b.Title))) {
+                try {
+                    var states = await States(group.Key.Page, group.Key.Title, group.Select(b => b.Row).ToArray());
+                    foreach (var b in group)
+                        if (states.TryGetValue(b.Row, out string? state)) result.Add(b, state);
+                } catch (Rejected) { /* Stale binding on an older trainer. */ }
+            }
+        }
+        return result;
+    }
 
     public async Task Index()
     {

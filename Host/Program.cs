@@ -8,8 +8,8 @@ sealed class Deck
     readonly SemaphoreSlim sender = new(1,1);
     readonly Trainer trainer = new(Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"..")));
     PluginLanguage language = null!;
-    volatile bool online;
-    volatile string? sessionId;
+    volatile DeckSession? session;
+    bool online => session != null;
     sealed record VisibleKey(string Page,string Title,string Row,string Icon,bool Toggle);
     readonly System.Collections.Concurrent.ConcurrentDictionary<string,VisibleKey> visible=new();
     readonly Dictionary<string,string> lastImages=new();
@@ -27,49 +27,63 @@ sealed class Deck
         } finally { painting.Release(); }
     }
 
-    async Task Watch()
+    // Only the status loop owns the session. A catalog read can take many
+    // seconds or fail on a dynamic page without taking live switches offline.
+    readonly SemaphoreSlim wake = new(0, 1);
+    void Wake()
     {
-        string? previous = null;
-        var checkedAt = new Dictionary<(string Page, string Title, string Row), long>();
-        while(ws.State==WebSocketState.Open) {
-            try {
-                var session = sessionId;
-                if (session != previous) { checkedAt.Clear(); previous = session; }
-                var keys = visible.ToArray();
-                var assigned = keys.Where(b => b.Value.Row.Length > 0)
-                    .Select(b => (b.Value.Page, b.Value.Title, b.Value.Row)).ToHashSet();
-                foreach (var old in checkedAt.Keys.Where(id => !assigned.Contains(id)).ToArray()) checkedAt.Remove(old);
-                foreach (var id in assigned) {
-                    if (session == null) break;
-                    if (checkedAt.TryGetValue(id, out var next) && Environment.TickCount64 < next) continue;
-                    try {
-                        await trainer.ReadSpec(id.Page, id.Title, id.Row);
-                        checkedAt[id] = trainer.KnownSpec(id.Page, id.Title, id.Row) != null
-                            ? long.MaxValue : Environment.TickCount64 + 3000;
-                    } catch (Exception e) when (e is IOException or TimeoutException or OperationCanceledException) {
-                        checkedAt[id] = Environment.TickCount64 + 15000;
-                    }
-                }
-                var toggles = new List<KeyValuePair<string, VisibleKey>>();
-                foreach (var b in keys) {
-                    var spec = trainer.KnownSpec(b.Value.Page, b.Value.Title, b.Value.Row);
-                    if (spec == null ? b.Value.Toggle : spec.FirstOrDefault() == "toggle") toggles.Add(b);
-                    else await Paint(b.Key, b.Value, "");
-                }
-                foreach(var group in toggles.GroupBy(b=>(b.Value.Page,b.Value.Title))) {
-                    foreach(var batch in group.Chunk(4)) {
-                        Dictionary<string,string> states=new();
-                        if(online) {
-                            try { states=await trainer.States(group.Key.Page,group.Key.Title,batch.Select(b=>b.Value.Row).Distinct().ToArray()); }
-                            catch(Exception e) when (e is IOException or TimeoutException or OperationCanceledException) { }
-                        }
-                        foreach(var b in batch) await Paint(b.Key,b.Value,states.GetValueOrDefault(b.Value.Row,"unknown"));
-                    }
-                }
-            } catch(WebSocketException) { return; }
-            await Task.Delay(900);
+        try { wake.Release(); } catch (SemaphoreFullException) { /* coalesced */ }
+    }
+
+    async Task Refresh(DeckSession? session)
+    {
+        var keys = visible.ToArray();
+        var groups = keys.GroupBy(e => new Binding(e.Value.Page, e.Value.Title, e.Value.Row)).ToArray();
+        var toggles = new HashSet<Binding>();
+        var requests = new List<Binding>();
+        foreach (var group in groups) {
+            var b = group.Key;
+            var spec = trainer.KnownSpec(b.Page, b.Title, b.Row);
+            bool toggle = spec == null ? group.Any(e => e.Value.Toggle) : spec.FirstOrDefault() == "toggle";
+            if (toggle) toggles.Add(b);
+            // Old assignments may predate rowType. The first snapshot can
+            // identify a toggle even before its spec has been discovered.
+            if (toggle || (session?.Batched == true && spec == null)) requests.Add(b);
+        }
+        var values = new Dictionary<Binding, string>();
+        if (session != null) {
+            foreach (var batch in Trainer.Batches(requests))
+                foreach (var item in await trainer.Switches(session, batch)) values[item.Key] = item.Value;
+        }
+        foreach (var group in groups) {
+            var state = values.GetValueOrDefault(group.Key, toggles.Contains(group.Key) ? "unknown" : "");
+            foreach (var b in group) await Paint(b.Key, b.Value, state);
         }
     }
+
+    async Task Watch()
+    {
+        long nextHello = 0;
+        while (ws.State == WebSocketState.Open) {
+            try {
+                if (session == null || Environment.TickCount64 >= nextHello) {
+                    var current = await trainer.Hello();
+                    if (current != session) session = current;
+                    nextHello = Environment.TickCount64 + 5000;
+                }
+                await Refresh(session);
+            } catch (WebSocketException) { return; }
+            catch (Exception e) when (TransportError(e)) {
+                session = null;
+                try { await Refresh(null); } catch (WebSocketException) { return; }
+            }
+            // Never replay a key press. Only a read is scheduled on a wake-up.
+            await wake.WaitAsync(online ? 650 : 550);
+        }
+    }
+
+    static bool TransportError(Exception e) => e is IOException or TimeoutException or OperationCanceledException
+        or InvalidDataException or UnauthorizedAccessException;
     static string Value(JsonElement obj,string name) =>
         obj.ValueKind == JsonValueKind.Object && obj.TryGetProperty(name,out var v) && v.ValueKind==JsonValueKind.String ? v.GetString()! : "";
     static JsonElement Child(JsonElement obj,string name) =>
@@ -77,25 +91,51 @@ sealed class Deck
     async Task Send(object msg) {
         var bytes=JsonSerializer.SerializeToUtf8Bytes(msg,Trainer.Json);
         await sender.WaitAsync();
-        try { await ws.SendAsync(bytes,WebSocketMessageType.Text,true,CancellationToken.None); }
+        try {
+            if (ws.State == WebSocketState.Open)
+                await ws.SendAsync(bytes, WebSocketMessageType.Text, true, CancellationToken.None);
+        }
         finally { sender.Release(); }
     }
 
     async Task Discover()
     {
-        string previous="";
-        while(ws.State==WebSocketState.Open) {
+        DeckSession? indexed = null;
+        var pending = new Queue<Page>();
+        var checkedAt = new Dictionary<Binding, long>();
+        while (ws.State == WebSocketState.Open) {
+            var current = session;
+            if (current == null) { await Task.Delay(250); continue; }
             try {
-                string session=await trainer.Hello();
-                sessionId=session;
-                online=true;
-                if(session!=previous) {
+                if (!ReferenceEquals(current, indexed)) {
+                    // Let the first status poll finish before scanning menus.
+                    await Task.Delay(current.Batched ? 300 : 1400);
+                    if (!ReferenceEquals(current, session)) continue;
                     await trainer.Index();
-                    foreach(var page in trainer.Snapshot()) await trainer.ReadPage(page.Key,page.Title,true);
-                    previous=session;
+                    pending = new Queue<Page>(trainer.Snapshot());
+                    indexed = current;
+                    checkedAt.Clear();
                 }
-            } catch { online=false; sessionId=null; previous=""; }
-            await Task.Delay(6000);
+                var assigned = visible.Values.Where(b => b.Row.Length > 0)
+                    .Select(b => new Binding(b.Page, b.Title, b.Row)).ToHashSet();
+                foreach (var k in checkedAt.Keys.Where(k => !assigned.Contains(k)).ToArray()) checkedAt.Remove(k);
+                bool read = false;
+                foreach (var b in assigned) {
+                    if (checkedAt.GetValueOrDefault(b) > Environment.TickCount64) continue;
+                    try {
+                        await trainer.ReadSpec(b.Page, b.Title, b.Row);
+                        checkedAt[b] = trainer.KnownSpec(b.Page, b.Title, b.Row) != null
+                            ? long.MaxValue : Environment.TickCount64 + 3000;
+                    } catch (Exception e) when (TransportError(e)) {
+                        checkedAt[b] = Environment.TickCount64 + 15000;
+                    }
+                    read = true;
+                    break;
+                }
+                if (!ReferenceEquals(current, session)) continue;
+                if (pending.TryDequeue(out var page)) await trainer.ReadPage(page.Key, page.Title, true);
+                else if (!read) await Task.Delay(1000);
+            } catch (Exception e) when (TransportError(e)) { await Task.Delay(1000); }
         }
     }
 
@@ -175,12 +215,16 @@ sealed class Deck
                     string page=Value(settings,"pageKey"),title=Value(settings,"pageTitle"),row=Value(settings,"rowKey");
                     bool toggle=Value(settings,"rowType")=="toggle" || trainer.KnownSpec(page,title,row)?.FirstOrDefault()=="toggle";
                     var key=new VisibleKey(page,title,row,icon,toggle);
-                    visible[context]=key;
-                    await Paint(context,key,toggle ? "unknown" : "");
+                    if (ev == "willAppear" || !visible.TryGetValue(context, out var old) || old != key) {
+                        visible[context] = key;
+                        await Paint(context, key, toggle ? "unknown" : "");
+                        Wake();
+                    }
                     await Send(new { @event="setTitle",context,payload=new {title=label.Length==0 ? null : Wrap(label),target=0}});
                     return;
                 }
                 await trainer.Run(Value(settings,"pageKey"),Value(settings,"pageTitle"),Value(settings,"rowKey"),Value(settings,"presetKind"),Value(settings,"presetValue"));
+                Wake();
                 await Send(new { @event="showOk",context});
             }
         } catch(Exception ex) {
@@ -216,7 +260,14 @@ sealed class Deck
             WebSocketReceiveResult result;
             do {
                 result=await ws.ReceiveAsync(new ArraySegment<byte>(buffer),CancellationToken.None);
-                if(result.MessageType==WebSocketMessageType.Close) return;
+                if (result.MessageType == WebSocketMessageType.Close) {
+                    await sender.WaitAsync();
+                    try {
+                        if (ws.State == WebSocketState.CloseReceived)
+                            await ws.CloseOutputAsync(WebSocketCloseStatus.NormalClosure, "", CancellationToken.None);
+                    } finally { sender.Release(); }
+                    return;
+                }
                 stream.Write(buffer,0,result.Count);
                 if(stream.Length>4*1024*1024) return;
             } while(!result.EndOfMessage);
