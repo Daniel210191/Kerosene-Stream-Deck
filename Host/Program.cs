@@ -225,7 +225,6 @@ sealed class Deck
                 }
                 await trainer.Run(Value(settings,"pageKey"),Value(settings,"pageTitle"),Value(settings,"rowKey"),Value(settings,"presetKind"),Value(settings,"presetValue"));
                 Wake();
-                await Send(new { @event="showOk",context});
             }
         } catch(Exception ex) {
             if(ev=="keyDown") {

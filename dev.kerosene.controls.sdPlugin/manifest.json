@@ -6,7 +6,7 @@
   "CategoryIcon": "images/category",
   "Description": "Assign a Kerosene menu action to this key.",
   "Icon": "images/plugin",
-  "Version": "0.3.1.0",
+  "Version": "0.3.2.0",
   "SDKVersion": 2,
   "Software": {
     "MinimumVersion": "6.6"

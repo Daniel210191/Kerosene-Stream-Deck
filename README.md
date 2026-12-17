@@ -15,7 +15,9 @@ You can set up keys with the game closed using the bundled catalog or the last c
 
 The updated bridge accepts keys while another window has focus and while the trainer menu is open. An ordinary switch leaves the current page and selection in place. A key assigned to a menu link opens that page. Finish any text prompt, key capture or binding selection before pressing an action key. The game must still be processing trainer updates.
 
-Version 0.3.1 refreshes visible switches before scanning the full menu. It asks for a fresh reading after a successful key press. The updated bridge can read up to 16 switches across different pages in one request. Older bridges that support live states still work with per-page reads and may require the game to have focus and its menu to be closed.
+Successful key presses no longer cover the key with a large checkmark. The small switch indicators remain visible, and failed actions still show a warning.
+
+The plugin refreshes visible switches before scanning the full menu. It asks for a fresh reading after a successful key press. The updated bridge can read up to 16 switches across different pages in one request. Older bridges that support live states still work with per-page reads and may require the game to have focus and its menu to be closed.
 
 [Download the latest plugin release](https://github.com/Daniel210191/Kerosene-Stream-Deck/releases/latest) · [Kerosene upstream](https://github.com/ACDevkit/Kerosene)
 
