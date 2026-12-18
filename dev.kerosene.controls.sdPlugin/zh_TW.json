@@ -5,6 +5,10 @@
     "Name": "Kerosene 選單操作",
     "Tooltip": "將 Kerosene 選單操作指派給此按鍵。"
   },
+  "dev.kerosene.controls.group": {
+    "Name": "群組動作",
+    "Tooltip": "按一下按鍵即可執行多個 Kerosene 動作。"
+  },
   "Localization": {
     "action": "Kerosene 選單操作",
     "tooltip": "將 Kerosene 選單操作指派給此按鍵。",
@@ -29,6 +33,27 @@
     "fixed": "固定值",
     "on": "開",
     "off": "關",
-    "unavailable": "無法使用此值"
+    "unavailable": "無法使用此值",
+    "group": "群組動作",
+    "tooltipGroup": "按一下按鍵即可執行多個 Kerosene 動作。",
+    "behavior": "按鍵行為",
+    "apply": "套用設定值",
+    "switchMode": "一起切換",
+    "applyHint": "每次按下都會套用選取的值，並將每個動作執行一次。",
+    "switchHint": "所有開關都符合設定時，再按一次會反轉這些開關並略過單次動作。至少需要一個開關。",
+    "symbol": "圖示",
+    "symbols": "群組|盾牌|星星|準星|汽車|愛心|標記|地球|人物",
+    "steps": "動作",
+    "empty": "請在下方選擇最多 16 個動作。開關預設為開啟。",
+    "add": "新增動作",
+    "done": "完成",
+    "up": "上移",
+    "down": "下移",
+    "remove": "移除",
+    "once": "執行一次",
+    "legend": "符合設定的開關 · 綠色＝全部，橘色＝部分，紅色＝無，?＝未知。",
+    "cycle": "循環切換選取的值",
+    "cycleMin": "請至少勾選兩個值。",
+    "cycleHelp": "每按一次，依選單順序套用下一個勾選的值。按鍵顯示上次設定的值。"
   }
 }

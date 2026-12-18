@@ -1,0 +1,29 @@
+#groupEditor{margin:0 0 8px}#groupEditor label{display:block;color:#cecece;font-size:12px}
+#groupEditor select,#groupEditor input{min-width:0;margin:3px 0 5px;padding:4px 5px;color:#f4f4f4}
+#groupEditor .options{display:grid;grid-template-columns: minmax(0,1.3fr) minmax(0,1fr);gap:10px}
+#iconSelect{display:flex;align-items:center;gap:4px}#iconPreview{height:24px;width:24px}
+#groupEditor small{display:block;color:#c6c6c6;font-size:11px;line-height:1.35}
+#groupEditor .heading{display:flex;align-items:center;margin:10px 0 6px;gap:6px}
+#groupLabel{font-weight:600}#count{font-size:11px;color:#b8c5c6}#add{margin-left:auto;color:#99ead5;border-color:#427968}
+#empty{margin:4px 0 8px;color:#cecece}#groupList{max-height:286px;overflow:auto;scrollbar-gutter:stable}#groupList.compact{max-height:116px}
+#steps{padding:0;margin:0;list-style:none}#steps .step{margin:0 0 5px;border-radius:6px;background:#383838;padding:6px 7px}
+.step-header{display:flex;gap:4px;align-items:center}.step-name{flex:1;font-weight:600;min-width:0;overflow-wrap:anywhere}
+.step-header .number{font-size:11px;color:#99ead5;min-width:17px}
+.step-header .tool{padding:1px;width:23px;height:22px;border:0;background:#454545;font-size:15px}
+.step-header .tool:hover:not(:disabled){background:#646464}.step-header .tool:last-child:hover{background:#834040}
+#groupEditor .step-path{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:0 0 1px 21px;color:#bcbcbc}
+.step-value{display:flex;align-items:center;flex-wrap:wrap;gap:2px 6px;margin-left:21px}
+#steps .step-value select,#steps .step-value input{flex:1 1 90px;background:#292929;margin-bottom:0}
+#steps .step-value .one-shot{color:#99ead5}#steps .step-value .limits{width:100%}
+#legend{margin-top:5px}body.group #items{max-height:210px}body.group #trainer{border-top:1px solid #494949}
+body.group #caption{margin-top:4px}body.group .entry[disabled]{color:#a7eacf;opacity:.8}
+body.group #status{margin-top:7px}body.group :focus-visible{outline:2px solid #85cdb8;outline-offset:1px}
+
+.step-header .toggle-value{margin:0;width:clamp(57px,19vw,84px)}
+#steps .toggle-value select{padding:2px 3px;margin:0;font-size:12px}
+#steps .on select{background:#203d34;border-color:#427968;color:#a6f4ce}
+#steps .off select{background:#472e32;border-color:#855056;color:#ffb6b6}
+#groupEditor .needs-switch{color:#ffcb71}
+#steps .step{margin-bottom:4px;padding-block:5px}
+#groupEditor .step-path{margin-top:1px}
+#groupEditor .step-name{font-size:12px}

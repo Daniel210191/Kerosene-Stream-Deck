@@ -5,6 +5,10 @@
     "Name": "Action du menu Kerosene",
     "Tooltip": "Associer une action du menu Kerosene à cette touche."
   },
+  "dev.kerosene.controls.group": {
+    "Name": "Groupe d’actions",
+    "Tooltip": "Exécuter plusieurs actions de Kerosene en une seule pression."
+  },
   "Localization": {
     "action": "Action du menu Kerosene",
     "tooltip": "Associer une action du menu Kerosene à cette touche.",
@@ -29,6 +33,27 @@
     "fixed": "Valeur fixe",
     "on": "Activé",
     "off": "Désactivé",
-    "unavailable": "Valeur indisponible"
+    "unavailable": "Valeur indisponible",
+    "group": "Groupe d’actions",
+    "tooltipGroup": "Exécuter plusieurs actions de Kerosene en une seule pression.",
+    "behavior": "Comportement",
+    "apply": "Appliquer les valeurs",
+    "switchMode": "Basculer ensemble",
+    "applyHint": "Chaque pression applique les valeurs choisies et exécute chaque action une fois.",
+    "switchHint": "Si tous les interrupteurs sont dans l’état voulu, la pression suivante les inverse et ignore les actions ponctuelles. Au moins un interrupteur est requis.",
+    "symbol": "Icône",
+    "symbols": "Groupe|Bouclier|Étoile|Cible|Voiture|Cœur|Repère|Globe|Personne",
+    "steps": "Actions",
+    "empty": "Choisissez jusqu’à 16 actions ci-dessous. Par défaut, les interrupteurs seront activés.",
+    "add": "Ajouter",
+    "done": "Terminé",
+    "up": "Monter",
+    "down": "Descendre",
+    "remove": "Supprimer",
+    "once": "Exécuter une fois",
+    "legend": "États demandés · Vert = tous, orange = certains, rouge = aucun, ? = inconnu.",
+    "cycle": "Parcourir les valeurs cochées",
+    "cycleMin": "Cochez au moins deux valeurs.",
+    "cycleHelp": "Chaque appui applique la valeur cochée suivante dans l’ordre du menu. La touche affiche la dernière valeur appliquée."
   }
 }

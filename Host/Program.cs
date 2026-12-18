@@ -2,7 +2,7 @@ using System.Net.WebSockets;
 using System.Text;
 using System.Text.Json;
 
-sealed class Deck
+sealed partial class Deck
 {
     readonly ClientWebSocket ws = new();
     readonly SemaphoreSlim sender = new(1,1);
@@ -10,7 +10,7 @@ sealed class Deck
     PluginLanguage language = null!;
     volatile DeckSession? session;
     bool online => session != null;
-    sealed record VisibleKey(string Page,string Title,string Row,string Icon,bool Toggle);
+    sealed record VisibleKey(string Icon, Step[] Actions, bool Group);
     readonly System.Collections.Concurrent.ConcurrentDictionary<string,VisibleKey> visible=new();
     readonly Dictionary<string,string> lastImages=new();
     readonly SemaphoreSlim painting=new(1,1);
@@ -38,13 +38,13 @@ sealed class Deck
     async Task Refresh(DeckSession? session)
     {
         var keys = visible.ToArray();
-        var groups = keys.GroupBy(e => new Binding(e.Value.Page, e.Value.Title, e.Value.Row)).ToArray();
+        var groups = keys.SelectMany(e => e.Value.Actions).GroupBy(s => s.Id).ToArray();
         var toggles = new HashSet<Binding>();
         var requests = new List<Binding>();
         foreach (var group in groups) {
             var b = group.Key;
             var spec = trainer.KnownSpec(b.Page, b.Title, b.Row);
-            bool toggle = spec == null ? group.Any(e => e.Value.Toggle) : spec.FirstOrDefault() == "toggle";
+            bool toggle = group.Any(s => s.Switch) || spec?.FirstOrDefault() == "toggle";
             if (toggle) toggles.Add(b);
             // Old assignments may predate rowType. The first snapshot can
             // identify a toggle even before its spec has been discovered.
@@ -55,9 +55,15 @@ sealed class Deck
             foreach (var batch in Trainer.Batches(requests))
                 foreach (var item in await trainer.Switches(session, batch)) values[item.Key] = item.Value;
         }
-        foreach (var group in groups) {
-            var state = values.GetValueOrDefault(group.Key, toggles.Contains(group.Key) ? "unknown" : "");
-            foreach (var b in group) await Paint(b.Key, b.Value, state);
+        foreach (var entry in keys) {
+            var key = entry.Value;
+            string state;
+            if (key.Group) state = GroupState(key.Actions, values, toggles);
+            else {
+                var id = key.Actions[0].Id;
+                state = values.GetValueOrDefault(id, toggles.Contains(id) ? "unknown" : "");
+            }
+            await Paint(entry.Key, key, state);
         }
     }
 
@@ -116,8 +122,8 @@ sealed class Deck
                     indexed = current;
                     checkedAt.Clear();
                 }
-                var assigned = visible.Values.Where(b => b.Row.Length > 0)
-                    .Select(b => new Binding(b.Page, b.Title, b.Row)).ToHashSet();
+                var assigned = visible.Values.SelectMany(k => k.Actions)
+                    .Where(s => s.Id.Row.Length > 0).Select(s => s.Id).ToHashSet();
                 foreach (var k in checkedAt.Keys.Where(k => !assigned.Contains(k)).ToArray()) checkedAt.Remove(k);
                 bool read = false;
                 foreach (var b in assigned) {
@@ -167,7 +173,7 @@ sealed class Deck
                 foreach(var r in p.Rows) {
                     var text=r.Label+" "+r.Key+" "+path;
                     if(search && !words.All(w=>text.Contains(w,StringComparison.OrdinalIgnoreCase))) continue;
-                    entries.Add(new {label=r.Label, pageKey=p.Key,pageTitle=p.Title,rowKey=r.Key,path,
+                    entries.Add(new {label=r.Label, pageKey=p.Key,pageTitle=p.Title,rowKey=r.Key,path,kind=r.Spec?.FirstOrDefault(),
                         icon=Icons.TrainerIcon(r.Key,path),target=r.Target==null ? null : r.Target+"\t"+r.TargetTitle,ambiguous=duplicates.Contains(r.Key)});
                 }
             }
@@ -207,22 +213,30 @@ sealed class Deck
                 }
             } else if(ev=="keyDown" || ev=="willAppear" || ev=="didReceiveSettings") {
                 var settings=Child(payload,"settings");
+                bool group = action == GroupAction;
                 if(ev!="keyDown") {
+                    var cycle = ConfigureCycle(context, settings);
                     var label=Value(settings,"caption");
                     if(label.Length==0) label=Value(settings,"label");
                     string icon=
                         Icons.TrainerIcon(Value(settings,"rowKey"),Value(settings,"iconPath")+" "+Value(settings,"pageTitle"));
                     string page=Value(settings,"pageKey"),title=Value(settings,"pageTitle"),row=Value(settings,"rowKey");
                     bool toggle=Value(settings,"rowType")=="toggle" || trainer.KnownSpec(page,title,row)?.FirstOrDefault()=="toggle";
-                    var key=new VisibleKey(page,title,row,icon,toggle);
-                    if (ev == "willAppear" || !visible.TryGetValue(context, out var old) || old != key) {
+                    if (group && string.IsNullOrWhiteSpace(label)) label = language.Text["symbols"].Split('|')[0];
+                    var key = group
+                        ? new VisibleKey(GroupIcon(Value(settings,"icon")), Steps(settings), true)
+                        : new VisibleKey(icon, [new Step(new Binding(page,title,row),toggle ? "toggle" : "", "", "")], false);
+                    if (ev == "willAppear" || !visible.TryGetValue(context, out var old) ||
+                        key.Icon != old.Icon || key.Group != old.Group || !key.Actions.SequenceEqual(old.Actions)) {
                         visible[context] = key;
-                        await Paint(context, key, toggle ? "unknown" : "");
+                        await Paint(context, key, key.Actions.Any(s => s.Switch) ? "unknown" : "");
                         Wake();
                     }
-                    await Send(new { @event="setTitle",context,payload=new {title=label.Length==0 ? null : Wrap(label),target=0}});
+                    await Send(new { @event="setTitle",context,payload=new {title=cycle != null && cycle.Last.Length != 0 ? CycleLabel(settings, cycle.Last) : label.Length==0 ? null : Wrap(label),target=0}});
                     return;
                 }
+                if (group) { await RunGroup(settings); return; }
+                if (Value(settings,"presetKind")=="cycle") { await RunCycle(context,settings); return; }
                 await trainer.Run(Value(settings,"pageKey"),Value(settings,"pageTitle"),Value(settings,"rowKey"),Value(settings,"presetKind"),Value(settings,"presetValue"));
                 Wake();
             }

@@ -5,6 +5,10 @@
     "Name": "Kerosene menu action",
     "Tooltip": "Assign a Kerosene menu action to this key."
   },
+  "dev.kerosene.controls.group": {
+    "Name": "Action group",
+    "Tooltip": "Run several Kerosene actions with one press."
+  },
   "Localization": {
     "action": "Kerosene menu action",
     "tooltip": "Assign a Kerosene menu action to this key.",
@@ -29,6 +33,27 @@
     "fixed": "Fixed value",
     "on": "On",
     "off": "Off",
-    "unavailable": "Value unavailable"
+    "unavailable": "Value unavailable",
+    "group": "Action group",
+    "tooltipGroup": "Run several Kerosene actions with one press.",
+    "behavior": "Behavior",
+    "apply": "Apply values",
+    "switchMode": "Switch together",
+    "applyHint": "Each press applies the selected values and runs each action once.",
+    "switchHint": "When all switches match, the next press reverses them and skips one-time actions. Requires a switch.",
+    "symbol": "Icon",
+    "symbols": "Group|Shield|Star|Target|Car|Heart|Pin|Globe|Person",
+    "steps": "Actions",
+    "empty": "Choose up to 16 actions below. Switches start with On as their target.",
+    "add": "Add action",
+    "done": "Done",
+    "up": "Move up",
+    "down": "Move down",
+    "remove": "Remove",
+    "once": "Run once",
+    "legend": "Switch targets · Green = all, orange = some, red = none, ? = unknown.",
+    "cycle": "Cycle selected values",
+    "cycleMin": "Select at least two values.",
+    "cycleHelp": "Each press uses the next checked value in menu order. The key shows the last value it set."
   }
 }

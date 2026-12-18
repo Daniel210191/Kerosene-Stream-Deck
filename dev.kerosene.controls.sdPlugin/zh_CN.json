@@ -5,6 +5,10 @@
     "Name": "Kerosene 菜单操作",
     "Tooltip": "将 Kerosene 菜单操作分配给此按键。"
   },
+  "dev.kerosene.controls.group": {
+    "Name": "组合操作",
+    "Tooltip": "按一次键执行多项 Kerosene 操作。"
+  },
   "Localization": {
     "action": "Kerosene 菜单操作",
     "tooltip": "将 Kerosene 菜单操作分配给此按键。",
@@ -29,6 +33,27 @@
     "fixed": "固定值",
     "on": "开",
     "off": "关",
-    "unavailable": "该值不可用"
+    "unavailable": "该值不可用",
+    "group": "组合操作",
+    "tooltipGroup": "按一次键执行多项 Kerosene 操作。",
+    "behavior": "按键行为",
+    "apply": "应用设定值",
+    "switchMode": "一起切换",
+    "applyHint": "每次按键都会应用选定的值，并将各项操作执行一次。",
+    "switchHint": "所有开关都符合设定时，再次按键会反转这些开关并跳过一次性操作。至少需要一个开关。",
+    "symbol": "图标",
+    "symbols": "组合|盾牌|星星|准星|汽车|爱心|标记|地球|人物",
+    "steps": "操作",
+    "empty": "在下方选择最多 16 项操作。开关默认设为开启。",
+    "add": "添加操作",
+    "done": "完成",
+    "up": "上移",
+    "down": "下移",
+    "remove": "移除",
+    "once": "执行一次",
+    "legend": "符合设定的开关 · 绿色＝全部，橙色＝部分，红色＝无，?＝未知。",
+    "cycle": "循环切换所选值",
+    "cycleMin": "请至少勾选两个值。",
+    "cycleHelp": "每按一次，按菜单顺序应用下一个勾选的值。按键显示上次设置的值。"
   }
 }

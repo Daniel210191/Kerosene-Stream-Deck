@@ -5,6 +5,10 @@
     "Name": "Kerosene-Menüaktion",
     "Tooltip": "Eine Menüaktion von Kerosene auf diese Taste legen."
   },
+  "dev.kerosene.controls.group": {
+    "Name": "Gruppenaktion",
+    "Tooltip": "Mehrere Kerosene-Aktionen mit einem Tastendruck ausführen."
+  },
   "Localization": {
     "action": "Kerosene-Menüaktion",
     "tooltip": "Eine Menüaktion von Kerosene auf diese Taste legen.",
@@ -29,6 +33,27 @@
     "fixed": "Fester Wert",
     "on": "An",
     "off": "Aus",
-    "unavailable": "Wert nicht verfügbar"
+    "unavailable": "Wert nicht verfügbar",
+    "group": "Gruppenaktion",
+    "tooltipGroup": "Mehrere Kerosene-Aktionen mit einem Tastendruck ausführen.",
+    "behavior": "Verhalten",
+    "apply": "Werte anwenden",
+    "switchMode": "Gemeinsam umschalten",
+    "applyHint": "Jeder Druck setzt die gewählten Werte und führt jede Aktion einmal aus.",
+    "switchHint": "Sind alle Schalter wie gewählt eingestellt, kehrt der nächste Druck sie um und überspringt Einmalaktionen. Mindestens ein Schalter ist nötig.",
+    "symbol": "Symbol",
+    "symbols": "Gruppe|Schild|Stern|Ziel|Auto|Herz|Markierung|Welt|Person",
+    "steps": "Aktionen",
+    "empty": "Wähle unten bis zu 16 Aktionen aus. Schalter sind auf „An“ voreingestellt.",
+    "add": "Aktion hinzufügen",
+    "done": "Fertig",
+    "up": "Nach oben",
+    "down": "Nach unten",
+    "remove": "Entfernen",
+    "once": "Einmal ausführen",
+    "legend": "Schalter im Zielzustand · Grün = alle, Orange = einige, Rot = keine, ? = unbekannt.",
+    "cycle": "Auswahl durchschalten",
+    "cycleMin": "Wähle mindestens zwei Werte aus.",
+    "cycleHelp": "Pro Druck ein Häkchen weiter, von oben nach unten. Die Taste zeigt den zuletzt gesetzten Wert."
   }
 }

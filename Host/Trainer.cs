@@ -84,15 +84,17 @@ sealed class Trainer
     }
 
     sealed class Rejected(string message) : IOException(message);
-    static bool ValidField(string s) => !string.IsNullOrEmpty(s) && Encoding.UTF8.GetByteCount(s) < 800
+    internal static bool ValidField(string s) => !string.IsNullOrEmpty(s) && Encoding.UTF8.GetByteCount(s) < 800
         && s.IndexOfAny(['\r', '\n', '\t']) < 0;
 
-    async Task<string[][]> Request(params string[] fields)
+    Task<string[][]> Request(params string[] fields) => Request(CancellationToken.None, fields);
+
+    async Task<string[][]> Request(CancellationToken deadline, params string[] fields)
     {
         if (fields.Any(s => !ValidField(s)))
             throw new InvalidDataException("Ungültige Menükennung.");
         // A backlog of button presses must not execute seconds later when the game returns.
-        using var dispatch = new CancellationTokenSource();
+        using var dispatch = CancellationTokenSource.CreateLinkedTokenSource(deadline);
         if (fields[0] is "run" or "preset") dispatch.CancelAfter(650);
         await io.WaitAsync(dispatch.Token);
         try {
@@ -217,6 +219,6 @@ sealed class Trainer
         Save();
     }
 
-    public Task Run(string page, string title, string key, string kind, string value) =>
-        kind.Length==0 ? Request("run", page, title, key) : Request("preset",page,title,key,kind,value);
+    public Task Run(string page, string title, string key, string kind, string value, CancellationToken deadline = default) =>
+        kind.Length == 0 ? Request(deadline, "run", page, title, key) : Request(deadline, "preset", page, title, key, kind, value);
 }

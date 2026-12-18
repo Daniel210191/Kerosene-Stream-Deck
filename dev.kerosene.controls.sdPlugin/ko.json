@@ -5,6 +5,10 @@
     "Name": "Kerosene 메뉴 동작",
     "Tooltip": "이 키에 Kerosene 메뉴 동작을 지정합니다."
   },
+  "dev.kerosene.controls.group": {
+    "Name": "그룹 동작",
+    "Tooltip": "키 한 번으로 Kerosene 동작 여러 개를 실행합니다."
+  },
   "Localization": {
     "action": "Kerosene 메뉴 동작",
     "tooltip": "이 키에 Kerosene 메뉴 동작을 지정합니다.",
@@ -29,6 +33,27 @@
     "fixed": "고정값",
     "on": "켜짐",
     "off": "꺼짐",
-    "unavailable": "사용할 수 없는 값"
+    "unavailable": "사용할 수 없는 값",
+    "group": "그룹 동작",
+    "tooltipGroup": "키 한 번으로 Kerosene 동작 여러 개를 실행합니다.",
+    "behavior": "작동 방식",
+    "apply": "설정값 적용",
+    "switchMode": "한꺼번에 전환",
+    "applyHint": "누를 때마다 선택한 값을 적용하고 각 동작을 한 번 실행합니다.",
+    "switchHint": "모든 스위치가 설정과 일치하면 다음에 누를 때 스위치만 반전하고 일회성 동작은 건너뜁니다. 스위치가 하나 이상 필요합니다.",
+    "symbol": "아이콘",
+    "symbols": "그룹|방패|별|조준점|자동차|하트|핀|지구|사람",
+    "steps": "동작",
+    "empty": "아래에서 동작을 최대 16개 선택하세요. 스위치의 기본 설정은 켜기입니다.",
+    "add": "동작 추가",
+    "done": "완료",
+    "up": "위로",
+    "down": "아래로",
+    "remove": "삭제",
+    "once": "한 번 실행",
+    "legend": "설정과 일치하는 스위치 · 녹색 = 모두, 주황색 = 일부, 빨간색 = 없음, ? = 알 수 없음",
+    "cycle": "선택한 값 순환",
+    "cycleMin": "값을 두 개 이상 선택하세요.",
+    "cycleHelp": "누를 때마다 선택한 값을 위에서부터 차례로 적용합니다. 키에 마지막으로 적용한 값이 표시됩니다."
   }
 }

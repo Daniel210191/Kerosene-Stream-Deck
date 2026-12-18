@@ -7,6 +7,7 @@ out = Path(__file__).parent / "dev.kerosene.controls.sdPlugin/images"
 out.mkdir(exist_ok=True, parents=True)
 # Each icon sits above the button title. Coordinates describe a glyph on a 32x32 grid.
 shapes = {
+"group":["l 3,10 16,3 29,10 16,17 3,10","l 3,16 16,23 29,16","l 3,22 16,29 29,22"],
 "trainer": ["l 5,9 27,9","o 9,6 15,12","l 5,17 27,17","o 18,14 24,20","l 5,25 27,25","o 9,22 15,28"],
 "wanted":["star"], "health":["l 16,27 5,16 4,11 6,7 11,6 16,10 21,6 26,7 28,11 27,16 16,27"],
 "shield":["l 16,3 27,7 26,18 22,24 16,28 10,24 6,18 5,7 16,3","l 10,15 14,19 22,11"],
@@ -22,6 +23,7 @@ shapes = {
 
 }
 colors = {
+    "group":"#80e5c7",
     "wanted":"#ffbd5b","shield":"#94d4ff","health":"#ff848f","cardio":"#ff848f","strength":"#eb9aff",
     "focus":"#eea1ff","fuel":"#e6bb67","car":"#76caff","pin":"#afe18b","world":"#9ddfc7","person":"#9fc9fa","camera":"#b3b0ff"
 }
@@ -53,7 +55,7 @@ for name in shapes:
         render(name,size).save(out/(name+suffix+".png"))
 # Two independent cues keep status legible on a small key and with colour-vision differences.
 for name in shapes:
-    for state, bg, accent in [("on",(18,49,39),"#87edb2"),("off",(53,30,34),"#ff9b9b"),("unknown",(39,43,49),"#ccd1d9")]:
+    for state, bg, accent in [("on",(18,49,39),"#87edb2"),("off",(53,30,34),"#ff9b9b"),("unknown",(39,43,49),"#ccd1d9"),("mixed",(59,43,21),"#ffcb71")]:
         im=render(name,288)
         pixels=im.load()
         for y in range(im.height):
@@ -64,11 +66,12 @@ for name in shapes:
         d.ellipse((211,10,277,76),fill=(*bg,255),outline=accent,width=5)
         if state=="on": d.line([(224,44),(238,57),(262,28)],fill=accent,width=8,joint="curve")
         elif state=="off": d.line([(226,43),(262,43)],fill=accent,width=8)
+        elif state=="mixed":d.pieslice((224,23,264,63),90,270,fill=accent)
         else:
             d.arc((230,22,257,46),177,366,fill=accent,width=6)
             d.line([(256,38),(243,48),(243,52)],fill=accent,width=6)
             d.ellipse((240,57,246,63),fill=accent)
         im.resize((144,144),Image.Resampling.LANCZOS).save(out/(name+"-"+state+"@2x.png"))
-for name,source,size,palette in [("plugin","trainer",256,False),("category","trainer",28,True),("trainer-action","trainer",20,True)]:
+for name,source,size,palette in [("plugin","trainer",256,False),("category","trainer",28,True),("trainer-action","trainer",20,True),("group-action","group",20,True)]:
     for scale,suffix in [(1,""),(2,"@2x")]:
         render(source,size*scale,palette).save(out/(name+suffix+".png"))

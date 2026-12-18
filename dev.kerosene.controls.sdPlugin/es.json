@@ -5,6 +5,10 @@
     "Name": "Acción del menú de Kerosene",
     "Tooltip": "Asignar una acción del menú de Kerosene a esta tecla."
   },
+  "dev.kerosene.controls.group": {
+    "Name": "Grupo de acciones",
+    "Tooltip": "Ejecuta varias acciones de Kerosene con una pulsación."
+  },
   "Localization": {
     "action": "Acción del menú de Kerosene",
     "tooltip": "Asignar una acción del menú de Kerosene a esta tecla.",
@@ -29,6 +33,27 @@
     "fixed": "Valor fijo",
     "on": "Activado",
     "off": "Desactivado",
-    "unavailable": "Valor no disponible"
+    "unavailable": "Valor no disponible",
+    "group": "Grupo de acciones",
+    "tooltipGroup": "Ejecuta varias acciones de Kerosene con una pulsación.",
+    "behavior": "Comportamiento",
+    "apply": "Aplicar valores",
+    "switchMode": "Alternar en grupo",
+    "applyHint": "Cada pulsación aplica los valores elegidos y ejecuta cada acción una vez.",
+    "switchHint": "Si todos los interruptores coinciden, la siguiente pulsación los invierte y omite las acciones puntuales. Requiere un interruptor.",
+    "symbol": "Icono",
+    "symbols": "Grupo|Escudo|Estrella|Objetivo|Coche|Corazón|Marcador|Globo|Persona",
+    "steps": "Acciones",
+    "empty": "Elige hasta 16 acciones. Los interruptores se activan de forma predeterminada.",
+    "add": "Añadir acción",
+    "done": "Listo",
+    "up": "Subir",
+    "down": "Bajar",
+    "remove": "Quitar",
+    "once": "Ejecutar una vez",
+    "legend": "Interruptores en el estado deseado · Verde = todos, naranja = algunos, rojo = ninguno, ? = desconocido.",
+    "cycle": "Alternar entre valores seleccionados",
+    "cycleMin": "Selecciona al menos dos valores.",
+    "cycleHelp": "Cada pulsación aplica el siguiente valor marcado en orden. La tecla muestra el último valor aplicado."
   }
 }

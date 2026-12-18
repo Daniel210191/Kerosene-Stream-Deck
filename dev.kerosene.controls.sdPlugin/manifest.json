@@ -4,9 +4,9 @@
   "Author": "Daniel210191",
   "Category": "Kerosene",
   "CategoryIcon": "images/category",
-  "Description": "Assign a Kerosene menu action to this key.",
+  "Description": "Assign single actions or groups of Kerosene actions to your keys.",
   "Icon": "images/plugin",
-  "Version": "0.3.2.0",
+  "Version": "0.4.2.0",
   "SDKVersion": 2,
   "Software": {
     "MinimumVersion": "6.6"
@@ -31,6 +31,23 @@
       "States": [
         {
           "Image": "images/trainer",
+          "TitleAlignment": "bottom",
+          "FontSize": 11
+        }
+      ]
+    },
+    {
+      "Name": "Action group",
+      "UUID": "dev.kerosene.controls.group",
+      "Icon": "images/group-action",
+      "Tooltip": "Run several Kerosene actions with one press.",
+      "PropertyInspectorPath": "inspector.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "images/group",
           "TitleAlignment": "bottom",
           "FontSize": 11
         }
